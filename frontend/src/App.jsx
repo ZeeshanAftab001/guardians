@@ -4,10 +4,16 @@ import Home from "./pages/Home";
 import About from "./pages/About";
 import Projects from "./pages/Projects";
 import ProjectDetail from "./pages/ProjectDetail";
+import News from "./pages/News";
+import NewsDetail from "./pages/NewsDetail";
+import Events from "./pages/Events";
+import EventDetail from "./pages/EventDetail";
 import Gallery from "./pages/Gallery";
 import Contact from "./pages/Contact";
 import Volunteer from "./pages/Volunteer";
 import NotFound from "./pages/NotFound";
+
+const lazyPage = (loader) => async () => ({ Component: (await loader()).default });
 
 export const router = createBrowserRouter([
   {
@@ -17,10 +23,48 @@ export const router = createBrowserRouter([
       { path: "/about", element: <About /> },
       { path: "/projects", element: <Projects /> },
       { path: "/projects/:slug", element: <ProjectDetail /> },
+      { path: "/news", element: <News /> },
+      { path: "/news/:slug", element: <NewsDetail /> },
+      { path: "/events", element: <Events /> },
+      { path: "/events/:slug", element: <EventDetail /> },
       { path: "/gallery", element: <Gallery /> },
       { path: "/contact", element: <Contact /> },
       { path: "/volunteer", element: <Volunteer /> },
       { path: "*", element: <NotFound /> },
+    ],
+  },
+  {
+    path: "/admin",
+    lazy: lazyPage(() => import("./admin/AdminRoot")),
+    children: [
+      { path: "login", lazy: lazyPage(() => import("./admin/Login")) },
+      {
+        lazy: lazyPage(() => import("./admin/RequireAuth")),
+        children: [
+          {
+            lazy: lazyPage(() => import("./admin/AdminLayout")),
+            children: [
+              { index: true, lazy: lazyPage(() => import("./admin/Dashboard")) },
+              { path: "inbox", lazy: lazyPage(() => import("./admin/InboxPage")) },
+              { path: "projects", lazy: lazyPage(() => import("./admin/ProjectsPage")) },
+              { path: "projects/new", lazy: lazyPage(() => import("./admin/ProjectFormPage")) },
+              { path: "projects/:id", lazy: lazyPage(() => import("./admin/ProjectFormPage")) },
+              { path: "posts", lazy: lazyPage(() => import("./admin/PostsPage")) },
+              { path: "posts/new", lazy: lazyPage(() => import("./admin/PostFormPage")) },
+              { path: "posts/:id", lazy: lazyPage(() => import("./admin/PostFormPage")) },
+              { path: "events", lazy: lazyPage(() => import("./admin/EventsPage")) },
+              { path: "events/new", lazy: lazyPage(() => import("./admin/EventFormPage")) },
+              { path: "events/:id", lazy: lazyPage(() => import("./admin/EventFormPage")) },
+              { path: "banners", lazy: lazyPage(() => import("./admin/BannersPage")) },
+              { path: "stats", lazy: lazyPage(() => import("./admin/StatsPage")) },
+              { path: "videos", lazy: lazyPage(() => import("./admin/VideosPage")) },
+              { path: "gallery", lazy: lazyPage(() => import("./admin/GalleryPage")) },
+              { path: "team", lazy: lazyPage(() => import("./admin/TeamPage")) },
+              { path: "settings", lazy: lazyPage(() => import("./admin/SettingsPage")) },
+            ],
+          },
+        ],
+      },
     ],
   },
 ]);

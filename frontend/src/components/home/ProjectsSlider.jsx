@@ -9,24 +9,32 @@ const roundBtn =
 
 export default function ProjectsSlider({ projects }) {
   const [index, setIndex] = useState(0);
-  if (!projects?.length) return <Container><p className="text-center">Projects coming soon.</p></Container>;
+  if (!projects?.length) return null;
 
-  const p = projects[index];
+  const p = projects[index % projects.length];
   const go = (d) => setIndex((index + d + projects.length) % projects.length);
 
   return (
     <Container>
-      <div className="grid items-center gap-8 md:grid-cols-2" role="group" aria-roledescription="carousel" aria-label="Our projects">
-        <img
-          src={p.cover_image}
-          alt={`${p.title}, project photo`}
-          className="mx-auto max-h-[34rem] w-full max-w-md rounded-lg object-contain"
-          loading="lazy"
-        />
-        <div aria-live="polite">
+      <div
+        className="grid items-center gap-8 md:grid-cols-2"
+        role="group"
+        aria-roledescription="carousel"
+        aria-label="Our projects"
+      >
+        {p.cover_image && (
+          <img
+            src={p.cover_image}
+            alt={`${p.title}, project photo`}
+            className="mx-auto max-h-[34rem] w-full max-w-md rounded-lg object-contain"
+            loading="lazy"
+          />
+        )}
+
+        <div aria-live="polite" className={p.cover_image ? "" : "md:col-span-2"}>
           <h3 className="font-heading text-3xl text-brand-gold sm:text-4xl">{p.title}</h3>
           {p.location && <p className="mt-1 text-sm text-neutral-300">{p.location}</p>}
-          <p className="mt-4 max-w-prose text-lg leading-relaxed">{p.summary}</p>
+          {p.summary && <p className="mt-4 max-w-prose text-lg leading-relaxed">{p.summary}</p>}
 
           <div className="mt-6 flex flex-wrap items-center gap-4">
             <Button as={Link} to={`/projects/${p.slug}`}>Read more</Button>
@@ -35,7 +43,7 @@ export default function ProjectsSlider({ projects }) {
                 <button type="button" className={roundBtn} onClick={() => go(-1)} aria-label="Previous project">
                   <FiArrowLeft />
                 </button>
-                <span className="text-sm tabular-nums">{index + 1} / {projects.length}</span>
+                <span className="text-sm tabular-nums">{(index % projects.length) + 1} / {projects.length}</span>
                 <button type="button" className={roundBtn} onClick={() => go(1)} aria-label="Next project">
                   <FiArrowRight />
                 </button>

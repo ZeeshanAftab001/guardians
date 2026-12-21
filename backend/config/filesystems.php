@@ -38,6 +38,14 @@ return [
             'report' => false,
         ],
 
+        'uploads' => [
+            'driver' => 'local',
+            'root' => env('UPLOADS_PATH', public_path('uploads')),
+            'url' => '/uploads',
+            'visibility' => 'public',
+            'throw' => true,
+        ],
+
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),

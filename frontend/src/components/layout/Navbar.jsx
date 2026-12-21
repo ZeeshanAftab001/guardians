@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { FiChevronDown, FiHeart, FiMenu, FiX } from "react-icons/fi";
+import { useSite } from "../../context/SiteContext";
 import Button from "../ui/Button";
 import Container from "../ui/Container";
 
@@ -23,6 +24,8 @@ const links = [
       { label: "Ongoing", to: "/projects?status=ongoing" },
     ],
   },
+  { label: "News", to: "/news" },
+  { label: "Events", to: "/events" },
   { label: "Gallery", to: "/gallery" },
   {
     label: "Contact Us",
@@ -38,14 +41,15 @@ const linkClass = ({ isActive }) =>
   `px-2 py-2 text-sm font-semibold hover:text-brand-gold ${isActive ? "text-brand-gold" : "text-black"}`;
 
 export default function Navbar() {
+  const { get } = useSite(); // inside the component
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
 
   return (
     <header className="sticky top-0 z-40 bg-white text-black shadow">
       <Container className="flex items-center justify-between py-3">
-        <Link to="/" onClick={close} aria-label="The Guardians home">
-          <img src="/images/logo.png" alt="The Guardians" className="h-10 w-auto" />
+        <Link to="/" onClick={close} aria-label={`${get("site.name")} home`}>
+          <img src={get("site.logo")} alt={get("site.name")} className="h-10 w-auto" />
         </Link>
 
         {/* Desktop */}
@@ -94,7 +98,12 @@ export default function Navbar() {
           <ul className="px-4 py-2">
             {links.map((l) => (
               <li key={l.label}>
-                <NavLink to={l.to} end={l.to === "/"} onClick={close} className={(s) => `block ${linkClass(s)} py-3`}>
+                <NavLink
+                  to={l.to}
+                  end={l.to === "/"}
+                  onClick={close}
+                  className={(s) => `block ${linkClass(s)} py-3`}
+                >
                   {l.label}
                 </NavLink>
                 {l.children && (

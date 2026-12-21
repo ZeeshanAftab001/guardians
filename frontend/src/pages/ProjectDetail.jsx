@@ -3,34 +3,49 @@ import Container from "../components/ui/Container";
 import Button from "../components/ui/Button";
 import { useFetch } from "../hooks/useFetch";
 import { usePageTitle } from "../hooks/usePageTitle";
-import { projects as projectsData } from "../data/placeholder";
 import NotFound from "./NotFound";
+
+const LABEL = { ongoing: "Ongoing", completed: "Completed" };
+
+const formatDate = (iso) =>
+  iso
+    ? new Intl.DateTimeFormat("en-GB", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(new Date(iso))
+    : null;
 
 export default function ProjectDetail() {
   const { slug } = useParams();
-  const fallback = projectsData.find((p) => p.slug === slug) ?? null;
-  const { data: project, loading } = useFetch(`/projects/${slug}`, fallback);
+  const { data: project, loading } = useFetch(`/projects/${slug}`);
   usePageTitle(project?.title);
 
   if (loading) return <Container className="py-20 text-center">Loading…</Container>;
   if (!project) return <NotFound />;
 
+  const meta = [project.location, LABEL[project.status], formatDate(project.project_date)].filter(Boolean);
+
   return (
     <Container className="max-w-4xl pb-16 pt-10">
       <Link to="/projects" className="text-sm text-brand-gold hover:underline">← All projects</Link>
+
       <h1 className="mt-4 font-heading text-4xl text-brand-gold sm:text-6xl">{project.title}</h1>
-      <p className="mt-2 text-neutral-300">{project.location} · {project.status}</p>
-      <img src={project.cover_image} alt={project.title} className="mt-6 w-full rounded-2xl" />
+      {meta.length > 0 && <p className="mt-2 text-neutral-300">{meta.join(" · ")}</p>}
 
-      <div className="mt-8 space-y-4 text-lg leading-relaxed">
-        {project.description?.split("\n\n").map((para, i) => <p key={i}>{para}</p>)}
-      </div>
+      {project.cover_image && (
+        <img src={project.cover_image} alt={project.title} className="mt-6 w-full rounded-2xl" />
+      )}
 
-      {project.images?.length > 1 && (
+      {project.description && (
+        <div className="mt-8 space-y-4 text-lg leading-relaxed">
+          {project.description.split(/\n\s*\n/).map((para, i) => (
+            <p key={i}>{para}</p>
+          ))}
+        </div>
+      )}
+
+      {project.images?.length > 0 && (
         <ul className="mt-10 grid gap-4 sm:grid-cols-2">
           {project.images.map((img) => (
-            <li key={img.path}>
-              <img src={img.thumb_path || img.path} alt={img.caption || project.title} className="w-full rounded-xl" loading="lazy" />
+            <li key={img.id}>
+              <img src={img.path} alt={img.caption || project.title} className="w-full rounded-xl" loading="lazy" />
               {img.caption && <p className="mt-1 text-sm text-neutral-300">{img.caption}</p>}
             </li>
           ))}
