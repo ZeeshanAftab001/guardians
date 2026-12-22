@@ -2,19 +2,25 @@
 
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\BannerController;
+use App\Http\Controllers\Admin\DocumentController;
 use App\Http\Controllers\Admin\EventController;
+use App\Http\Controllers\Admin\FileController;
 use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\Admin\InboxController;
 use App\Http\Controllers\Admin\MediaController;
+use App\Http\Controllers\Admin\NewsletterController;
 use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\ProjectController;
 use App\Http\Controllers\Admin\ProjectImageController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\StatController;
 use App\Http\Controllers\Admin\TeamController;
+use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\Admin\VideoController;
 use App\Http\Controllers\PublicContentController;
+use App\Http\Controllers\PublicNewsletterController;
 use App\Http\Controllers\PublicProjectController;
+use App\Http\Controllers\PublicTrustController;
 use App\Http\Controllers\PublicUpdatesController;
 use App\Http\Controllers\SiteController;
 use App\Http\Controllers\SubmissionController;
@@ -34,6 +40,9 @@ Route::middleware('throttle:120,1')->group(function () {
     Route::get('posts/{slug}', [PublicUpdatesController::class, 'post']);
     Route::get('events', [PublicUpdatesController::class, 'events']);
     Route::get('events/{slug}', [PublicUpdatesController::class, 'event']);
+
+    Route::get('documents', [PublicTrustController::class, 'documents']);
+    Route::get('testimonials', [PublicTrustController::class, 'testimonials']);
 });
 
 /* ---------- public: forms ---------- */
@@ -42,6 +51,7 @@ Route::middleware('throttle:submissions')->group(function () {
     Route::post('volunteers', [SubmissionController::class, 'volunteer']);
     Route::post('contact', [SubmissionController::class, 'contact']);
     Route::post('subscribers', [SubmissionController::class, 'subscribe']);
+    Route::post('unsubscribe/{token}', [PublicNewsletterController::class, 'unsubscribe']);
 });
 
 /* ---------- admin auth ---------- */
@@ -59,6 +69,7 @@ Route::prefix('admin/auth')->middleware('origin')->group(function () {
 /* ---------- admin (JWT required) ---------- */
 Route::prefix('admin')->middleware(['origin', 'auth.jwt'])->group(function () {
     Route::post('media', [MediaController::class, 'store']);
+    Route::post('files', [FileController::class, 'store']);
 
     Route::get('settings', [SettingController::class, 'index']);
     Route::put('settings', [SettingController::class, 'update']);
@@ -90,6 +101,22 @@ Route::prefix('admin')->middleware(['origin', 'auth.jwt'])->group(function () {
 
     Route::apiResource('posts', PostController::class);
     Route::apiResource('events', EventController::class);
+    Route::apiResource('documents', DocumentController::class);
+
+    Route::post('testimonials/reorder', [TestimonialController::class, 'reorder']);
+    Route::apiResource('testimonials', TestimonialController::class)->except('show');
+
+    // newsletters
+    Route::apiResource('newsletters', NewsletterController::class);
+    Route::prefix('newsletters/{newsletter}')->group(function () {
+        Route::get('preview', [NewsletterController::class, 'preview']);
+        Route::post('test', [NewsletterController::class, 'test'])->middleware('throttle:10,1');
+        Route::post('start', [NewsletterController::class, 'start']);
+        Route::post('pause', [NewsletterController::class, 'pause']);
+        Route::post('resume', [NewsletterController::class, 'resume']);
+        Route::post('send-batch', [NewsletterController::class, 'sendBatch']);
+        Route::post('retry-failed', [NewsletterController::class, 'retryFailed']);
+    });
 
     // inbox: donations, volunteers, messages, subscribers
     Route::get('summary', [InboxController::class, 'summary']);

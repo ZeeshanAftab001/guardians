@@ -13,6 +13,9 @@ const manage = [
   ["/admin/settings", "Settings", "Logo, contact details, social links, donation accounts and About text."],
   ["/admin/posts", "News", "Write news and updates."],
   ["/admin/events", "Events", "Add upcoming events. Past ones move to the archive automatically."],
+  ["/admin/documents", "Reports & documents", "PDF reports and the registration certificate for the Transparency page."],
+  ["/admin/testimonials", "Testimonials", "Quotes from beneficiaries and volunteers."],
+  ["/admin/newsletters", "Newsletter", "Write and send emails to your subscribers."],
 ];
 
 const counters = [

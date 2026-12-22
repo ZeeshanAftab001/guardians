@@ -68,7 +68,7 @@ class InboxController extends Controller
             $out = fopen('php://output', 'w');
             fputcsv($out, ['email', 'subscribed_at']);
 
-            Subscriber::orderBy('id')->chunk(500, function ($rows) use ($out) {
+            Subscriber::whereNull('unsubscribed_at')->orderBy('id')->chunk(500, function ($rows) use ($out) {
                 foreach ($rows as $row) {
                     fputcsv($out, [$this->csvSafe($row->email), $row->created_at]);
                 }
@@ -85,7 +85,7 @@ class InboxController extends Controller
             'pending_donations' => Donation::where('status', 'pending')->count(),
             'new_volunteers' => Volunteer::where('is_contacted', false)->count(),
             'unread_messages' => Message::where('is_read', false)->count(),
-            'subscribers' => Subscriber::count(),
+            'subscribers' => Subscriber::whereNull('unsubscribed_at')->count(),
         ]);
     }
 

@@ -55,6 +55,7 @@ export default function Footer() {
             <li><Link className={linkClass} to="/">Home</Link></li>
             <li><Link className={linkClass} to="/about">About Us</Link></li>
             <li><Link className={linkClass} to="/gallery">Gallery</Link></li>
+            <li><Link className={linkClass} to="/transparency">Reports &amp; Transparency</Link></li>
             <li><Link className={linkClass} to="/contact">Contact Us</Link></li>
           </ul>
         </nav>

@@ -107,7 +107,12 @@ class SubmissionController extends Controller
         $data = $request->validate(['email' => ['required', 'email', 'max:190']]);
 
         // already subscribed? answer the same way, so nobody can probe who is on the list
-        Subscriber::firstOrCreate(['email' => strtolower($data['email'])]);
+        $subscriber = Subscriber::firstOrCreate(['email' => strtolower($data['email'])]);
+
+        if ($subscriber->unsubscribed_at) { // they asked to come back
+            $subscriber->unsubscribed_at = null;
+            $subscriber->save();
+        }
 
         return $this->ok();
     }

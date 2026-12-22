@@ -132,7 +132,12 @@ function SubscriberRow({ item, onDelete }) {
     <Card>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="font-semibold">{item.email}</p>
+          <p className="font-semibold">
+            {item.email}
+            {item.unsubscribed_at && (
+              <span className="ml-2 rounded-full bg-neutral-200 px-2 py-0.5 text-xs font-semibold">Unsubscribed</span>
+            )}
+          </p>
           <p className="text-sm text-neutral-600">{fmtDate(item.created_at)}</p>
         </div>
         <button type="button" className={`${btn} text-red-600`} onClick={() => onDelete(item)}>Remove</button>

@@ -4,9 +4,12 @@ import { useAuth } from "./AuthContext";
 const nav = [
   { to: "/admin", label: "Dashboard", end: true },
   { to: "/admin/inbox", label: "Inbox" },
+  { to: "/admin/newsletters", label: "Newsletter" },
   { to: "/admin/projects", label: "Projects" },
   { to: "/admin/posts", label: "News" },
   { to: "/admin/events", label: "Events" },
+  { to: "/admin/documents", label: "Reports" },
+  { to: "/admin/testimonials", label: "Testimonials" },
   { to: "/admin/banners", label: "Banners" },
   { to: "/admin/stats", label: "Impact stats" },
   { to: "/admin/videos", label: "Videos" },

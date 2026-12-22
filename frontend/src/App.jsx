@@ -8,9 +8,11 @@ import News from "./pages/News";
 import NewsDetail from "./pages/NewsDetail";
 import Events from "./pages/Events";
 import EventDetail from "./pages/EventDetail";
+import Transparency from "./pages/Transparency";
 import Gallery from "./pages/Gallery";
 import Contact from "./pages/Contact";
 import Volunteer from "./pages/Volunteer";
+import Unsubscribe from "./pages/Unsubscribe";
 import NotFound from "./pages/NotFound";
 
 const lazyPage = (loader) => async () => ({ Component: (await loader()).default });
@@ -21,6 +23,7 @@ export const router = createBrowserRouter([
     children: [
       { path: "/", element: <Home /> },
       { path: "/about", element: <About /> },
+      { path: "/transparency", element: <Transparency /> },
       { path: "/projects", element: <Projects /> },
       { path: "/projects/:slug", element: <ProjectDetail /> },
       { path: "/news", element: <News /> },
@@ -30,6 +33,7 @@ export const router = createBrowserRouter([
       { path: "/gallery", element: <Gallery /> },
       { path: "/contact", element: <Contact /> },
       { path: "/volunteer", element: <Volunteer /> },
+      { path: "/unsubscribe/:token", element: <Unsubscribe /> },
       { path: "*", element: <NotFound /> },
     ],
   },
@@ -46,6 +50,9 @@ export const router = createBrowserRouter([
             children: [
               { index: true, lazy: lazyPage(() => import("./admin/Dashboard")) },
               { path: "inbox", lazy: lazyPage(() => import("./admin/InboxPage")) },
+              { path: "newsletters", lazy: lazyPage(() => import("./admin/NewslettersPage")) },
+              { path: "newsletters/new", lazy: lazyPage(() => import("./admin/NewsletterFormPage")) },
+              { path: "newsletters/:id", lazy: lazyPage(() => import("./admin/NewsletterFormPage")) },
               { path: "projects", lazy: lazyPage(() => import("./admin/ProjectsPage")) },
               { path: "projects/new", lazy: lazyPage(() => import("./admin/ProjectFormPage")) },
               { path: "projects/:id", lazy: lazyPage(() => import("./admin/ProjectFormPage")) },
@@ -55,6 +62,10 @@ export const router = createBrowserRouter([
               { path: "events", lazy: lazyPage(() => import("./admin/EventsPage")) },
               { path: "events/new", lazy: lazyPage(() => import("./admin/EventFormPage")) },
               { path: "events/:id", lazy: lazyPage(() => import("./admin/EventFormPage")) },
+              { path: "documents", lazy: lazyPage(() => import("./admin/DocumentsPage")) },
+              { path: "documents/new", lazy: lazyPage(() => import("./admin/DocumentFormPage")) },
+              { path: "documents/:id", lazy: lazyPage(() => import("./admin/DocumentFormPage")) },
+              { path: "testimonials", lazy: lazyPage(() => import("./admin/TestimonialsPage")) },
               { path: "banners", lazy: lazyPage(() => import("./admin/BannersPage")) },
               { path: "stats", lazy: lazyPage(() => import("./admin/StatsPage")) },
               { path: "videos", lazy: lazyPage(() => import("./admin/VideosPage")) },

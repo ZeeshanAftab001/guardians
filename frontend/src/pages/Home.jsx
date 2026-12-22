@@ -4,6 +4,7 @@ import ImpactStats from "../components/home/ImpactStats";
 import ProjectsSlider from "../components/home/ProjectsSlider";
 import LatestNews from "../components/home/LatestNews";
 import UpcomingEvents from "../components/home/UpcomingEvents";
+import Testimonials from "../components/home/Testimonials";
 import VideosSection from "../components/home/VideosSection";
 import DonateSection from "../components/home/DonateSection";
 import SectionHeading from "../components/ui/SectionHeading";
@@ -37,6 +38,8 @@ export default function Home() {
           <VideosSection videos={videos} />
         </section>
       )}
+
+      <Testimonials />
 
       <section id="donate" aria-labelledby="donate-heading" className="scroll-mt-20">
         <SectionHeading id="donate-heading">Donate Us</SectionHeading>

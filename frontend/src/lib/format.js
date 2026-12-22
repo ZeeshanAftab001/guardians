@@ -22,3 +22,10 @@ export function dateParts(iso) {
 }
 
 export const paragraphs = (text) => (text ?? "").split(/\n\s*\n/).filter(Boolean);
+
+/** 2457600 → "2.3 MB" */
+export function formatBytes(bytes) {
+  if (!bytes) return "";
+  if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}

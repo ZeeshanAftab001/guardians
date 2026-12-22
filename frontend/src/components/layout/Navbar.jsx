@@ -13,6 +13,7 @@ const links = [
     children: [
       { label: "Our Story", to: "/about" },
       { label: "Our Team", to: "/about#team" },
+      { label: "Reports & Transparency", to: "/transparency" },
     ],
   },
   {

@@ -35,11 +35,15 @@ class SettingSeeder extends Seeder
 
             ['about.story', null, 'About', 'textarea', 'Our story'],
             ['about.mission', null, 'About', 'textarea', 'Mission and vision'],
+            ['trust.intro', null, 'Transparency', 'textarea', 'Intro text for the Transparency page'],
+            ['trust.registered_with', null, 'Transparency', 'text', 'Registered with (authority)'],
+            ['trust.registration_number', null, 'Transparency', 'text', 'Registration number'],
         ];
 
         $rows = collect($rows)->map(fn ($r, $i) => [
             'key' => $r[0], 'value' => $r[1], 'group' => $r[2],
             'type' => $r[3], 'label' => $r[4], 'sort_order' => $i,
+
         ])->all();
 
         // Safe to re-run: existing keys (and the values admins edited) are left alone,
